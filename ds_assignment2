@@ -1,0 +1,44 @@
+customer_ids = [101, 205, 309, 412, 523, 678, 789, 890, 999]
+
+
+# Linear Search 
+def linear_search(arr, target):
+    for item in arr:               
+        if item == target:         
+            return True
+    return False                  
+
+
+# Binary Search 
+def binary_search(arr, target):
+    left = 0
+    right = len(arr) - 1
+
+    while left <= right:          
+        mid = (left + right) // 2 
+        if arr[mid] == target:    
+            return True
+        elif arr[mid] < target:   
+            left = mid + 1
+        else:                      
+            right = mid - 1
+
+    return False                  
+
+
+print("E-Commerce Customer Account Search")
+print("Customer IDs in system:", customer_ids)
+
+target_id = int(input("Enter the Customer ID to search: "))
+
+# Linear Search
+if linear_search(customer_ids, target_id):
+    print("Found using Linear Search!")
+else:
+    print("Not found using Linear Search.")
+
+# Binary Search
+if binary_search(customer_ids, target_id):
+    print("Found using Binary Search!")
+else:
+    print(" Not found using Binary Search.")
